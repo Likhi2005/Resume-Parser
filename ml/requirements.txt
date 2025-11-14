@@ -1,0 +1,11 @@
+transformers>=4.30.0
+datasets>=2.12.0
+seqeval>=1.2.2
+torch>=2.0.0
+scikit-learn
+joblib
+spacy>=3.5.0         # optional for preprocessing
+pdfplumber           # or PyMuPDF
+python-multipart     # if parsing file uploads in Flask
+dvc[s3]              # if using S3 remote
+mlflow               # optional for experiment tracking

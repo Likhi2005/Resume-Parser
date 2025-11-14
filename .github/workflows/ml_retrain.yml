@@ -1,0 +1,38 @@
+# name: Retrain model (Triggered)
+
+# on:
+#   repository_dispatch:
+#     types: [retrain-trigger]
+
+# jobs:
+#   retrain:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - name: Setup Python
+#         uses: actions/setup-python@v4
+#         with: python-version: "3.11"
+#       - name: Install dvc and deps
+#         run: |
+#           pip install dvc[s3] mlflow -r ml/requirements.txt
+#       - name: DVC Pull
+#         run: |
+#           dvc pull -r storage
+#       - name: Reproduce pipeline
+#         run: |
+#           dvc repro
+#       - name: Evaluate
+#         run: |
+#           python ml/eval.py models/model.pkl --out metrics.json
+#       - name: Upload metrics artifact
+#         uses: actions/upload-artifact@v3
+#         with:
+#           name: metrics
+#           path: metrics.json
+#       - name: Push artifacts to dvc remote
+#         run: |
+#           dvc push -r storage
+#       - name: Optional: Deploy model
+#         if: success()
+#         run: |
+#           echo "deploy steps here (docker build + push or update k8s deployment)"

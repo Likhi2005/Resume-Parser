@@ -1,0 +1,30 @@
+stages:
+  preprocess:
+    cmd: python preprocess_extract.py data/raw data/processed
+    deps:
+      - preprocess_extract_and_tokenize.py
+      - data/raw
+    outs:
+      - data/processed
+
+  convert:
+    cmd: python convert_to_dataset.py
+    deps:
+      - convert_to_dataset.py
+      - data/processed
+    outs:
+      - data/hf_dataset
+  train:
+    cmd: python train.py
+    deps:
+      - train.py
+      - data/hf_dataset
+    outs:
+      - models/ner-model
+  eval:
+    cmd: python eval.py models/ner-model sample_resume.txt > ml_metrics.json
+    deps:
+      - eval.py
+      - models/ner-model
+    outs:
+      - ml_metrics.json
